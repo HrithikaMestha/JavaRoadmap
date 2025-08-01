@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Java Developer Roadmap</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      margin-top: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+    }
+
+    select {
+      padding: 6px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .Pending {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    .Started {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+
+    .Done {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Java Developer Roadmap - To Do List</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sl. No.</th>
+        <th>Topic</th>
+        <th>Subtopic</th>
+        <th>Category</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="roadmap-body">
+    </tbody>
+  </table>
+
+  <script>
+    const topics = [
+      { no: 1, topic: "Java Basics", sub: "Variables, Operators", cat: "Core Java" },
+      { no: 2, topic: "OOPs Concepts", sub: "Inheritance, Polymorphism", cat: "OOP" },
+      { no: 3, topic: "Collections", sub: "List, Set, Map", cat: "Data Structures" },
+      { no: 4, topic: "JDBC", sub: "MySQL Integration", cat: "Database" },
+      { no: 5, topic: "Spring Boot", sub: "MVC, REST API", cat: "Framework" },
+      { no: 6, topic: "Hibernate", sub: "ORM", cat: "Framework" },
+      { no: 7, topic: "Android", sub: "Activities, XML", cat: "Mobile Dev" },
+      { no: 8, topic: "Git & GitHub", sub: "Version Control", cat: "Tools" },
+      { no: 9, topic: "Docker", sub: "Containers", cat: "DevOps" },
+      { no: 10, topic: "AWS/GCP", sub: "Java Deployment", cat: "Cloud" }
+    ];
+
+    const statusOptions = ["Pending", "Started", "Done"];
+    const tableBody = document.getElementById("roadmap-body");
+
+    const savedStatuses = JSON.parse(localStorage.getItem("javaRoadmapStatus")) || {};
+
+    function updateStatus(id, value) {
+      const currentStatuses = JSON.parse(localStorage.getItem("javaRoadmapStatus")) || {};
+      currentStatuses[id] = value;
+      localStorage.setItem("javaRoadmapStatus", JSON.stringify(currentStatuses));
+      const select = document.getElementById(`status-${id}`);
+      select.className = value;
+    }
+
+    topics.forEach(item => {
+      const row = document.createElement("tr");
+      const statusValue = savedStatuses[item.no] || "Pending";
+      row.innerHTML = `
+        <td>${item.no}</td>
+        <td>${item.topic}</td>
+        <td>${item.sub}</td>
+        <td>${item.cat}</td>
+        <td>
+          <select id="status-${item.no}" class="${statusValue}" onchange="updateStatus(${item.no}, this.value)">
+            ${statusOptions.map(status => `
+              <option value="${status}" ${status === statusValue ? 'selected' : ''}>${status}</option>
+            `).join('')}
+          </select>
+        </td>
+      `;
+      tableBody.appendChild(row);
+    });
+  </script>
+</body>
+</html>
